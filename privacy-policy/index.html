@@ -5,111 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Polityka prywatności - Państwa Miasta</title>
   <meta name="description" content="Polityka prywatności aplikacji Państwa Miasta, w tym multiplayera lokalnego i online.">
-  <style>
-    :root {
-      color-scheme: light dark;
-      --background: #f7f7f4;
-      --surface: #ffffff;
-      --text: #1d1d1f;
-      --muted: #5f6368;
-      --accent: #2457c5;
-      --border: #deded8;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --background: #111214;
-        --surface: #1b1c1f;
-        --text: #f5f5f5;
-        --muted: #b8b8b8;
-        --accent: #8ab4ff;
-        --border: #303236;
-      }
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--background);
-      color: var(--text);
-      line-height: 1.65;
-    }
-
-    main {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 40px 20px 64px;
-    }
-
-    article {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: clamp(24px, 5vw, 48px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
-    }
-
-    h1, h2, h3 {
-      line-height: 1.2;
-      color: var(--text);
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(2rem, 6vw, 3.25rem);
-    }
-
-    h2 {
-      margin-top: 40px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      font-size: 1.5rem;
-    }
-
-    h3 {
-      margin-top: 24px;
-      font-size: 1.15rem;
-    }
-
-    p, li {
-      font-size: 1rem;
-    }
-
-    .lead, .meta {
-      color: var(--muted);
-    }
-
-    .meta {
-      margin-top: 0;
-    }
-
-    a {
-      color: var(--accent);
-      font-weight: 650;
-    }
-
-    code {
-      padding: 0.1rem 0.3rem;
-      border-radius: 6px;
-      background: color-mix(in srgb, var(--border) 55%, transparent);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.92em;
-    }
-
-    ul {
-      padding-left: 1.25rem;
-    }
-  </style>
+  <link rel="canonical" href="https://pawelwielga.github.io/panstwa-miasta-website/privacy-policy/">
+  <link rel="alternate" hreflang="de" href="https://pawelwielga.github.io/panstwa-miasta-website/privacy-policy/de/">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main>
     <article>
+      <nav aria-label="Język polityki prywatności">
+        <p><a href="de/" lang="de" hreflang="de">Deutsch</a></p>
+      </nav>
       <h1>Polityka prywatności aplikacji Państwa Miasta</h1>
-      <p class="meta">Data ostatniej aktualizacji: 23 sierpnia 2026 r.</p>
+      <p class="meta">Data ostatniej aktualizacji: 11 grudnia 2026 r.</p>
       <p class="lead">Ta polityka opisuje dane przetwarzane podczas korzystania z aplikacji <strong>Państwa Miasta</strong>, lokalnego multiplayera oraz trybu online dostępnego od wersji 1.2.0.</p>
 
       <ul>
@@ -122,7 +29,7 @@
       <h2>1. Jak działa aplikacja</h2>
       <p><strong>Państwa Miasta</strong> to gra słowna z hostem działającym na Androidzie. Gra może działać lokalnie w tej samej sieci Wi-Fi lub przez hotspot. Od wersji 1.2.0 host może również udostępnić pokój online, a pozostali gracze mogą dołączyć przez zgodny klient WWW.</p>
       <p>Aplikacja nie wymaga konta użytkownika, logowania ani rejestracji. Nie utrzymujemy własnego backendu przechowującego stan rozgrywki ani bazy aktywnych pokojów. Aplikacja Android hosta pozostaje źródłem prawdy dla stanu gry, rund, odpowiedzi, ocen i punktacji.</p>
-      <p>W trybie online publiczna usługa PeerJS służy do sygnalizacji potrzebnej do zestawienia połączenia WebRTC. Po zestawieniu połączenia dane gry są przesyłane bezpośrednio między uczestnikami przez WebRTC DataChannel. Projekt nie używa własnego serwera TURN.</p>
+      <p>W trybie online publiczna usługa PeerJS służy do sygnalizacji potrzebnej do zestawienia połączenia WebRTC. Dane gry są przesyłane zaszyfrowanym kanałem WebRTC. Od wersji 1.2.5 aplikacja sklepowa może używać zewnętrznej usługi ExpressTURN do pośredniczenia w połączeniu, gdy sieci graczy wymagają pośrednika.</p>
       <p>Aplikacja może dodatkowo korzystać z internetu do wyświetlania reklam, obsługi zgód reklamowych oraz pobrania zdalnej konfiguracji reklam, jeśli reklamy są włączone w danym buildzie.</p>
 
       <h2>2. Jakie dane mogą być przetwarzane</h2>
@@ -148,14 +55,14 @@
       </ul>
 
       <h3>Dane rozgrywki online i WebRTC</h3>
-      <p>W trybie online mogą być przetwarzane dane potrzebne do odnalezienia hosta, uwierzytelnienia sesji i zestawienia bezpośredniego połączenia:</p>
+      <p>W trybie online mogą być przetwarzane dane potrzebne do odnalezienia hosta, uwierzytelnienia sesji i zestawienia połączenia WebRTC:</p>
       <ul>
-        <li>sześci znakowy kod pokoju i wyprowadzone z niego techniczne identyfikatory sesji PeerJS,</li>
+        <li>sześciznakowy kod pokoju i wyprowadzone z niego techniczne identyfikatory sesji PeerJS,</li>
         <li>identyfikatory połączeń i dane sygnalizacyjne PeerJS,</li>
         <li>informacje ICE i sieciowe wymagane przez WebRTC, które zgodnie z działaniem tej technologii mogą obejmować adresy IP lub inne dane potrzebne do zestawienia połączenia,</li>
         <li>nazwę i identyfikator gracza, dane reconnectu aktywnej sesji oraz dane rozgrywki wymienione wyżej.</li>
       </ul>
-      <p>Publiczna usługa PeerJS uczestniczy w sygnalizacji połączenia. Dane samej rozgrywki po zestawieniu bezpośredniego DataChannel nie są przekazywane przez własny backend gry. Informacje o działaniu PeerJS Cloud są dostępne w <a href="https://peerjs.com/server/cloud">dokumentacji PeerJS</a>.</p>
+      <p>Publiczna usługa PeerJS obsługuje sygnalizację potrzebną do zestawienia połączenia. Ruch rozgrywki przepływa między graczami bezpośrednio albo przez ExpressTURN. Informacje o działaniu PeerJS Cloud są dostępne w <a href="https://peerjs.com/server/cloud">dokumentacji PeerJS</a>.</p>
 
       <h3>Dane zapisane na urządzeniu</h3>
       <p>Aplikacja może zapisywać lokalnie nazwę gracza, ustawienia, dane aktywnej lub ostatniej sesji, dane potrzebne do reconnectu oraz lokalny draft odpowiedzi. Dane te służą do działania aplikacji i wznowienia niedokończonej gry.</p>
@@ -191,7 +98,7 @@
 
       <h2>7. Komu mogą być udostępniane dane</h2>
       <p>Dane rozgrywki są udostępniane uczestnikom tego samego pokoju w zakresie potrzebnym do wspólnej gry. Inni gracze mogą widzieć między innymi nazwę gracza, odpowiedzi, oceny i wyniki.</p>
-      <p>W trybie online techniczne dane sygnalizacyjne i połączeniowe są przetwarzane z udziałem publicznej usługi PeerJS oraz infrastruktury sieciowej potrzebnej do zestawienia WebRTC. Klient WWW jest dostarczany przez GitHub Pages.</p>
+      <p>W trybie online techniczne dane sygnalizacyjne i połączeniowe są przetwarzane z udziałem publicznej usługi PeerJS oraz infrastruktury sieciowej potrzebnej do zestawienia WebRTC. Przy próbie zestawienia połączenia z użyciem TURN dostawca ExpressTURN może przetwarzać dane techniczne, takie jak adresy IP i porty. Jeżeli połączenie korzysta z jego serwera, ExpressTURN przekazuje zaszyfrowany ruch gry między uczestnikami. Klient WWW jest dostarczany przez GitHub Pages.</p>
       <p>Dane techniczne i reklamowe mogą być przetwarzane przez Google i jego partnerów reklamowych, jeżeli reklamy są włączone.</p>
       <p>Nie sprzedajemy danych osobowych użytkowników.</p>
 
@@ -200,19 +107,20 @@
       <ul>
         <li><code>INTERNET</code> - do komunikacji multiplayer lokalnej i online oraz, zależnie od wariantu, reklam i konfiguracji reklam,</li>
         <li><code>ACCESS_NETWORK_STATE</code> - do sprawdzenia stanu połączenia sieciowego,</li>
+        <li><code>CHANGE_NETWORK_STATE</code> - uprawnienie wymagane przez Androida do uruchomienia usługi pierwszoplanowej utrzymującej połączenie z innymi urządzeniami,</li>
         <li><code>CAMERA</code> - do opcjonalnego skanowania kodu QR pokoju,</li>
         <li><code>POST_NOTIFICATIONS</code> - do pokazania powiadomienia aktywnej gry na Androidzie 13 i nowszych,</li>
-        <li><code>FOREGROUND_SERVICE</code> oraz <code>FOREGROUND_SERVICE_DATA_SYNC</code> - do utrzymania aktywnej gry multiplayer podczas działania aplikacji w tle.</li>
+        <li><code>FOREGROUND_SERVICE</code> oraz <code>FOREGROUND_SERVICE_CONNECTED_DEVICE</code> - do utrzymania połączenia z urządzeniami graczy podczas aktywnej sesji w tle.</li>
       </ul>
 
       <h2>9. Jak długo przechowujemy dane</h2>
       <p>Dane zapisane lokalnie w aplikacji są przechowywane tak długo, jak jest to potrzebne do działania aplikacji albo do czasu ich usunięcia przez użytkownika, na przykład przez wyczyszczenie danych aplikacji lub odinstalowanie aplikacji.</p>
       <p>Dane aktywnej gry są używane podczas sesji. Część minimalnych danych potrzebnych do reconnectu lub wznowienia niedokończonej sesji może pozostać lokalnie po restarcie procesu aplikacji.</p>
-      <p>Retencja danych przetwarzanych przez PeerJS Cloud, GitHub Pages, Google Mobile Ads oraz inne usługi zewnętrzne podlega zasadom tych usług.</p>
+      <p>Retencja danych przetwarzanych przez PeerJS Cloud, ExpressTURN, GitHub Pages, Google Mobile Ads oraz inne usługi zewnętrzne podlega zasadom tych usług.</p>
 
       <h2>10. Bezpieczeństwo</h2>
       <p>W trybie LAN/hotspot komunikacja może korzystać z lokalnego cleartext WebSocket bez TLS. Z tego powodu nie należy używać lokalnej gry w niezaufanej sieci, jeśli użytkownik nie chce ujawniać danych pokoju lub rozgrywki osobom mającym dostęp do tej sieci.</p>
-      <p>Połączenia WebRTC używane w trybie online są szyfrowane przez mechanizmy transportowe WebRTC. Sygnalizacja potrzebna do zestawienia połączenia odbywa się przez publiczną usługę PeerJS. Projekt używa bezpośredniego P2P i nie utrzymuje własnego serwera TURN.</p>
+      <p>Połączenia WebRTC używane w trybie online są szyfrowane przez mechanizmy transportowe WebRTC. Szyfrowanie WebRTC działa zarówno przy połączeniu bezpośrednim, jak i wtedy, gdy zaszyfrowany ruch przekazuje ExpressTURN.</p>
       <p>Połączenia do klienta WWW i zdalnej konfiguracji używają HTTPS.</p>
 
       <h2>11. Dzieci i rodziny</h2>

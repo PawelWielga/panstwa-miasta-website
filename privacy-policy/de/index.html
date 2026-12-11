@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datenschutzerklärung – Stadt, Land, Fluss</title>
+  <meta name="description" content="Datenschutzerklärung für die App Stadt, Land, Fluss mit lokalem Mehrspieler- und Online-Modus.">
+  <link rel="canonical" href="https://pawelwielga.github.io/panstwa-miasta-website/privacy-policy/de/">
+  <link rel="alternate" hreflang="pl" href="https://pawelwielga.github.io/panstwa-miasta-website/privacy-policy/">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main>
+    <article>
+      <nav aria-label="Sprache der Datenschutzerklärung">
+        <p><a href="../" lang="pl" hreflang="pl">Polski</a></p>
+      </nav>
+      <h1>Datenschutzerklärung für Stadt, Land, Fluss</h1>
+      <p class="meta">Zuletzt aktualisiert: 11. Dezember 2026</p>
+      <p class="lead">Diese Datenschutzerklärung beschreibt die Verarbeitung von Daten bei der Nutzung von <strong>Stadt, Land, Fluss</strong> im lokalen Mehrspieler-Modus und im seit Version 1.2.0 verfügbaren Online-Modus.</p>
+
+      <ul>
+        <li>App: <strong>Stadt, Land, Fluss (Państwa Miasta)</strong></li>
+        <li>Android-App-ID: <code>app.dihor.panstwamiasta</code></li>
+        <li>Verantwortlicher und Herausgeber: <strong>Paweł Wielga</strong></li>
+        <li>Kontakt zum Datenschutz: über die in Google Play angegebenen Kontaktdaten oder über das öffentliche GitHub-Profil <a href="https://github.com/PawelWielga">PawelWielga</a>.</li>
+      </ul>
+
+      <h2>1. So funktioniert die App</h2>
+      <p><strong>Stadt, Land, Fluss</strong> ist ein Wortspiel, bei dem ein Android-Gerät als Gastgeber dient. Die Gruppe kann im selben WLAN oder über einen Hotspot spielen. Seit Version 1.2.0 kann der Gastgeber auch einen Raum online freigeben. Andere können mit einem kompatiblen Webclient beitreten.</p>
+      <p>Die App erfordert weder ein Konto noch eine Anmeldung oder Registrierung. Wir betreiben kein eigenes Backend zur Speicherung von Spielständen und keine Datenbank aktiver Räume. Das Android-Gerät des Gastgebers verwaltet den Spielstand, die Runden, Antworten, Bewertungen und Punkte.</p>
+      <p>Im Online-Modus übernimmt der öffentliche PeerJS-Dienst die Signalisierung für den Aufbau der WebRTC-Verbindung. Spieldaten werden über einen verschlüsselten WebRTC-Datenkanal übertragen. Seit Version 1.2.5 kann die Google-Play-Version den externen Dienst ExpressTURN einsetzen, wenn die Netzwerke der Spielenden einen Vermittlungsserver erfordern.</p>
+      <p>Bei aktivierter Werbung kann die App das Internet auch für die Anzeige von Werbung, die Verwaltung von Einwilligungen und das Abrufen der Werbekonfiguration nutzen.</p>
+
+      <h2>2. Welche Daten verarbeitet werden können</h2>
+      <h3>Von Nutzern eingegebene Daten</h3>
+      <ul>
+        <li>Spielername oder Pseudonym in der App oder im Webclient,</li>
+        <li>Antworten während einer Runde,</li>
+        <li>Entscheidungen und Bewertungen zu Antworten,</li>
+        <li>App- und Spieleinstellungen.</li>
+      </ul>
+      <p>Wir verlangen weder den vollständigen Namen noch eine E-Mail-Adresse, Telefonnummer oder andere Kontaktdaten.</p>
+
+      <h3>Daten im lokalen Mehrspieler-Modus</h3>
+      <p>Beim Spielen im lokalen Netzwerk kann die App folgende Daten verarbeiten und zwischen den beteiligten Geräten übertragen:</p>
+      <ul>
+        <li>Spielername und interne Spieler-ID,</li>
+        <li>Raumcode und Raum-ID,</li>
+        <li>IP-Adresse und Port des Gastgebers für die lokale Verbindung,</li>
+        <li>Spielstand, Kategorien, Buchstabe, Antworten, Bewertungen, Statistiken und Ergebnisse,</li>
+        <li>technische Informationen für die Verbindung, etwa regelmäßige Statusmeldungen, Anfrage-IDs und Verbindungsstatus.</li>
+      </ul>
+
+      <h3>Daten im Online-Modus und bei WebRTC</h3>
+      <p>Um den Gastgeber zu finden, die Spielsitzung zu authentifizieren und eine WebRTC-Verbindung aufzubauen, können folgende Daten verarbeitet werden:</p>
+      <ul>
+        <li>sechsstelliger Raumcode und daraus abgeleitete technische PeerJS-Sitzungs-IDs,</li>
+        <li>Verbindungs-IDs und Signalisierungsdaten von PeerJS,</li>
+        <li>für WebRTC erforderliche ICE- und Netzwerkdaten wie IP-Adressen und weitere Verbindungsinformationen,</li>
+        <li>Spielername und Spieler-ID, Daten zur Wiederverbindung mit der aktiven Sitzung sowie die oben aufgeführten Spieldaten.</li>
+      </ul>
+      <p>PeerJS übernimmt die Signalisierung für den Verbindungsaufbau. Der Spieldatenverkehr läuft direkt zwischen den beteiligten Geräten oder über ExpressTURN. Weitere Informationen bietet die <a href="https://peerjs.com/server/cloud">Dokumentation zu PeerJS Cloud</a>.</p>
+
+      <h3>Auf dem Gerät gespeicherte Daten</h3>
+      <p>Die App kann den Spielernamen, Einstellungen, Daten zur aktiven oder letzten Sitzung, Informationen zur Wiederverbindung und einen lokalen Entwurf der Antworten speichern. Diese Daten unterstützen den Betrieb der App und die Fortsetzung einer unterbrochenen Partie.</p>
+
+      <h3>Webclient und Hosting über GitHub Pages</h3>
+      <p>GitHub Pages stellt den produktiven Webclient als statische Website bereit. Beim Aufruf kann der Hostinganbieter nach seinen Richtlinien technische Anfragedaten verarbeiten, etwa die IP-Adresse, Browserinformationen, den Zeitpunkt der Anfrage sowie Informationen für den Betrieb und die Sicherheit des Dienstes. Weitere Informationen finden Sie in den <a href="https://docs.github.com/en/site-policy/privacy-policies">Datenschutzrichtlinien von GitHub</a>.</p>
+
+      <h3>Technische Gerätedaten und Werbung</h3>
+      <p>Bei aktivierter Werbung nutzt die App das Google Mobile Ads SDK mit Google AdMob. Google und seine Werbepartner können technische Geräte- und Nutzungsdaten verarbeiten, etwa die Werbe-ID, IP-Adresse, den daraus abgeleiteten ungefähren Standort, Geräte- und App-Informationen sowie Interaktionen mit Anzeigen.</p>
+      <p>Der Umfang hängt von der Werbekonfiguration, der Region, den Datenschutzeinstellungen und den erteilten Einwilligungen ab. Weitere Informationen:</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a></li>
+        <li><a href="https://policies.google.com/technologies/ads">Werbetechnologien von Google</a></li>
+      </ul>
+
+      <h2>3. Kamera und QR-Codes</h2>
+      <p>Wenn Nutzer einen Raum per QR-Code betreten möchten, kann die App um Kamerazugriff bitten. Der QR-Code kann die für einen lokalen oder Online-Beitritt erforderlichen Daten enthalten. Die App speichert keine Fotos oder Aufnahmen und sendet keine Kamerabilder an den Herausgeber.</p>
+      <p>Das Scannen ist optional. Nutzer können andere verfügbare Beitrittswege verwenden.</p>
+
+      <h2>4. Benachrichtigungen und Hintergrundbetrieb</h2>
+      <p>Während eines aktiven Mehrspieler-Spiels kann die Android-App einen Vordergrunddienst starten, um die Sitzung aufrechtzuerhalten, wenn die App im Hintergrund ist. Android zeigt dabei eine dauerhafte Benachrichtigung zum aktiven Spiel an. Sie kann Informationen zum Raum, zum Gastgeber, zur Spielerzahl oder zum Spielstatus enthalten.</p>
+      <p>Der Dienst läuft nur während der aktiven Sitzung und endet beim Verlassen des Raums oder beim Ende der Sitzung.</p>
+
+      <h2>5. Werbung und Einwilligungen</h2>
+      <p>Die App kann über Google AdMob personalisierte oder nicht personalisierte Werbung anzeigen. Das hängt von der Region, der Konfiguration und den Einwilligungen ab.</p>
+      <p>Die App kann Google User Messaging Platform für Einwilligungsformulare und Datenschutzoptionen zur Werbung nutzen. Sind die Voraussetzungen für Werbung nicht erfüllt, kann die App gemäß ihrer Konfiguration und den Google-Einstellungen die Werbung auslassen oder nur eingeschränkt anzeigen.</p>
+
+      <h2>6. Externe Werbekonfiguration</h2>
+      <p>Die App kann über eine öffentliche HTTPS-Adresse Werbeeinstellungen abrufen, etwa ob Werbung aktiv ist oder welche Anzeigenblock-ID verwendet wird. Der zuständige Server kann dabei je nach Hostingkonfiguration technische Verbindungsdaten wie die IP-Adresse, den Zeitpunkt der Anfrage und Informationen zum HTTP-Client erhalten.</p>
+
+      <h2>7. Wer Daten erhalten kann</h2>
+      <p>Die Teilnehmenden desselben Raums erhalten die für die gemeinsame Partie erforderlichen Spieldaten. Andere können beispielsweise den Spielernamen, Antworten, Bewertungen und Ergebnisse sehen.</p>
+      <p>Im Online-Modus werden technische Signalisierungs- und Verbindungsdaten über PeerJS und die für WebRTC erforderliche Netzwerkinfrastruktur verarbeitet. Beim Versuch, eine Verbindung über TURN aufzubauen, kann ExpressTURN technische Verbindungsdaten wie IP-Adressen und Ports verarbeiten. Wird der Vermittlungsserver für die Verbindung verwendet, leitet ExpressTURN den verschlüsselten Spieldatenverkehr zwischen den Teilnehmenden weiter. GitHub Pages stellt den Webclient bereit.</p>
+      <p>Bei aktivierter Werbung können Google und seine Werbepartner technische und werbebezogene Daten verarbeiten. Wir verkaufen keine personenbezogenen Daten von Nutzern.</p>
+
+      <h2>8. Android-Berechtigungen</h2>
+      <p>Die App kann folgende Android-Berechtigungen verwenden:</p>
+      <ul>
+        <li><code>INTERNET</code> für lokale und Online-Kommunikation sowie je nach App-Version für Werbung und Werbekonfiguration,</li>
+        <li><code>ACCESS_NETWORK_STATE</code> zur Prüfung der Netzwerkverbindung,</li>
+        <li><code>CHANGE_NETWORK_STATE</code> als Android-Voraussetzung für den Vordergrunddienst, der die Verbindung zu anderen Geräten aufrechterhält,</li>
+        <li><code>CAMERA</code> für das optionale Scannen eines Raum-QR-Codes,</li>
+        <li><code>POST_NOTIFICATIONS</code> für die Benachrichtigung zum aktiven Spiel ab Android 13,</li>
+        <li><code>FOREGROUND_SERVICE</code> und <code>FOREGROUND_SERVICE_CONNECTED_DEVICE</code> zur Aufrechterhaltung der Verbindung zu den Geräten der Mitspielenden während einer aktiven Sitzung im Hintergrund.</li>
+      </ul>
+
+      <h2>9. Speicherdauer</h2>
+      <p>Lokal gespeicherte Daten bleiben erhalten, solange sie für die Funktion der App benötigt werden oder bis der Nutzer sie entfernt, etwa durch Löschen der App-Daten oder Deinstallieren der App.</p>
+      <p>Daten einer aktiven Partie werden während der Sitzung verwendet. Ein Teil der Daten, die für eine Wiederverbindung oder die Fortsetzung einer unterbrochenen Sitzung nötig sind, kann nach einem Neustart der App lokal erhalten bleiben.</p>
+      <p>Für die Aufbewahrung von Daten durch PeerJS Cloud, ExpressTURN, GitHub Pages, Google Mobile Ads und andere externe Dienste gelten deren jeweilige Richtlinien.</p>
+
+      <h2>10. Sicherheit</h2>
+      <p>Im lokalen WLAN oder Hotspot kann die App einen unverschlüsselten lokalen WebSocket ohne TLS verwenden. In einem nicht vertrauenswürdigen Netzwerk können Personen mit Zugang zu diesem Netz unter Umständen Raum- oder Spieldaten einsehen.</p>
+      <p>WebRTC verschlüsselt den Spieldatenverkehr im Online-Modus. Die Verschlüsselung gilt sowohl bei einer direkten Verbindung als auch bei einer Weiterleitung des verschlüsselten Datenverkehrs über ExpressTURN. Verbindungen zum Webclient und zur externen Konfiguration verwenden HTTPS.</p>
+
+      <h2>11. Kinder und Familien</h2>
+      <p>Die App ist ein Wortspiel für Spielende unterschiedlichen Alters. Wir verlangen weder Kontaktdaten noch ein Konto.</p>
+      <p>Die Einstellungen für Google Play, Zielgruppen und Werbung müssen der veröffentlichten App-Version und den geltenden Google-Play-Anforderungen entsprechen.</p>
+      <p>Eltern oder Erziehungsberechtigte können den Herausgeber über die in dieser Erklärung genannten Kontaktdaten erreichen, wenn ein Kind aus ihrer Sicht Daten übermittelt hat, die gelöscht werden sollten.</p>
+
+      <h2>12. Rechte der Nutzer</h2>
+      <p>Je nach Wohnort können Nutzer das Recht auf Information über die Datenverarbeitung, Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung sowie ein Widerspruchsrecht haben.</p>
+      <p>Bei Datenschutzfragen können Sie sich über die in Google Play genannten Kontaktdaten oder über das öffentliche GitHub-Profil <a href="https://github.com/PawelWielga">PawelWielga</a> an den Herausgeber wenden.</p>
+      <p>Lokal gespeicherte Daten können in den Android-Einstellungen durch Löschen der App-Daten oder durch Deinstallation der App entfernt werden.</p>
+
+      <h2>13. Änderungen dieser Datenschutzerklärung</h2>
+      <p>Die Erklärung kann sich ändern, wenn sich die App, der Mehrspieler-Modus, die verarbeiteten Daten, die Dienstanbieter, die Werbekonfiguration oder rechtliche Anforderungen ändern. Die aktuelle Fassung bleibt über den in Google Play hinterlegten öffentlichen Link erreichbar.</p>
+    </article>
+  </main>
+</body>
+</html>

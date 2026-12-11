@@ -1,6 +1,6 @@
 # Polityka prywatności aplikacji Państwa Miasta
 
-Data ostatniej aktualizacji: 23 sierpnia 2026 r.
+Data ostatniej aktualizacji: 11 grudnia 2026 r.
 
 Ta polityka opisuje dane przetwarzane podczas korzystania z aplikacji **Państwa Miasta**, lokalnego multiplayera oraz trybu online dostępnego od wersji 1.2.0.
 
@@ -15,7 +15,7 @@ Ta polityka opisuje dane przetwarzane podczas korzystania z aplikacji **Państwa
 
 Aplikacja nie wymaga konta użytkownika, logowania ani rejestracji. Nie utrzymujemy własnego backendu przechowującego stan rozgrywki ani bazy aktywnych pokojów. Aplikacja Android hosta pozostaje źródłem prawdy dla stanu gry, rund, odpowiedzi, ocen i punktacji.
 
-W trybie online publiczna usługa PeerJS służy do sygnalizacji potrzebnej do zestawienia połączenia WebRTC. Po zestawieniu połączenia dane gry są przesyłane bezpośrednio między uczestnikami przez WebRTC DataChannel. Projekt nie używa własnego serwera TURN.
+W trybie online publiczna usługa PeerJS służy do sygnalizacji potrzebnej do zestawienia połączenia WebRTC. Dane gry są przesyłane zaszyfrowanym kanałem WebRTC. Od wersji 1.2.5 aplikacja sklepowa może używać zewnętrznej usługi ExpressTURN do pośredniczenia w połączeniu, gdy sieci graczy wymagają pośrednika.
 
 Aplikacja może dodatkowo korzystać z internetu do wyświetlania reklam, obsługi zgód reklamowych oraz pobrania zdalnej konfiguracji reklam, jeśli reklamy są włączone w danym buildzie.
 
@@ -42,14 +42,14 @@ Podczas gry w sieci lokalnej aplikacja może przetwarzać i przesyłać między 
 
 ### Dane rozgrywki online i WebRTC
 
-W trybie online mogą być przetwarzane dane potrzebne do odnalezienia hosta, uwierzytelnienia sesji i zestawienia bezpośredniego połączenia:
+W trybie online mogą być przetwarzane dane potrzebne do odnalezienia hosta, uwierzytelnienia sesji i zestawienia połączenia WebRTC:
 
-- sześci znakowy kod pokoju i wyprowadzone z niego techniczne identyfikatory sesji PeerJS,
+- sześciznakowy kod pokoju i wyprowadzone z niego techniczne identyfikatory sesji PeerJS,
 - identyfikatory połączeń i dane sygnalizacyjne PeerJS,
 - informacje ICE i sieciowe wymagane przez WebRTC, które zgodnie z działaniem tej technologii mogą obejmować adresy IP lub inne dane potrzebne do zestawienia połączenia,
 - nazwę i identyfikator gracza, dane reconnectu aktywnej sesji oraz dane rozgrywki wymienione wyżej.
 
-Publiczna usługa PeerJS uczestniczy w sygnalizacji połączenia. Dane samej rozgrywki po zestawieniu bezpośredniego DataChannel nie są przekazywane przez własny backend gry. Informacje o działaniu PeerJS Cloud są dostępne w [dokumentacji PeerJS](https://peerjs.com/server/cloud).
+Publiczna usługa PeerJS obsługuje sygnalizację potrzebną do zestawienia połączenia. Ruch rozgrywki przepływa między graczami bezpośrednio albo przez ExpressTURN. Informacje o działaniu PeerJS Cloud są dostępne w [dokumentacji PeerJS](https://peerjs.com/server/cloud).
 
 ### Dane zapisane na urządzeniu
 
@@ -100,7 +100,7 @@ Podczas pobierania konfiguracji serwer obsługujący ten adres może otrzymać s
 
 Dane rozgrywki są udostępniane uczestnikom tego samego pokoju w zakresie potrzebnym do wspólnej gry. Inni gracze mogą widzieć między innymi nazwę gracza, odpowiedzi, oceny i wyniki.
 
-W trybie online techniczne dane sygnalizacyjne i połączeniowe są przetwarzane z udziałem publicznej usługi PeerJS oraz infrastruktury sieciowej potrzebnej do zestawienia WebRTC. Klient WWW jest dostarczany przez GitHub Pages.
+W trybie online techniczne dane sygnalizacyjne i połączeniowe są przetwarzane z udziałem publicznej usługi PeerJS oraz infrastruktury sieciowej potrzebnej do zestawienia WebRTC. Przy próbie zestawienia połączenia z użyciem TURN dostawca ExpressTURN może przetwarzać dane techniczne, takie jak adresy IP i porty. Jeżeli połączenie korzysta z jego serwera, ExpressTURN przekazuje zaszyfrowany ruch gry między uczestnikami. Klient WWW jest dostarczany przez GitHub Pages.
 
 Dane techniczne i reklamowe mogą być przetwarzane przez Google i jego partnerów reklamowych, jeżeli reklamy są włączone.
 
@@ -112,9 +112,10 @@ Aplikacja może korzystać z następujących uprawnień Androida:
 
 - `INTERNET` - do komunikacji multiplayer lokalnej i online oraz, zależnie od wariantu, reklam i konfiguracji reklam,
 - `ACCESS_NETWORK_STATE` - do sprawdzenia stanu połączenia sieciowego,
+- `CHANGE_NETWORK_STATE` - uprawnienie wymagane przez Androida do uruchomienia usługi pierwszoplanowej utrzymującej połączenie z innymi urządzeniami,
 - `CAMERA` - do opcjonalnego skanowania kodu QR pokoju,
 - `POST_NOTIFICATIONS` - do pokazania powiadomienia aktywnej gry na Androidzie 13 i nowszych,
-- `FOREGROUND_SERVICE` oraz `FOREGROUND_SERVICE_DATA_SYNC` - do utrzymania aktywnej gry multiplayer podczas działania aplikacji w tle.
+- `FOREGROUND_SERVICE` oraz `FOREGROUND_SERVICE_CONNECTED_DEVICE` - do utrzymania połączenia z urządzeniami graczy podczas aktywnej sesji w tle.
 
 ## 9. Jak długo przechowujemy dane
 
@@ -122,13 +123,13 @@ Dane zapisane lokalnie w aplikacji są przechowywane tak długo, jak jest to pot
 
 Dane aktywnej gry są używane podczas sesji. Część minimalnych danych potrzebnych do reconnectu lub wznowienia niedokończonej sesji może pozostać lokalnie po restarcie procesu aplikacji.
 
-Retencja danych przetwarzanych przez PeerJS Cloud, GitHub Pages, Google Mobile Ads oraz inne usługi zewnętrzne podlega zasadom tych usług.
+Retencja danych przetwarzanych przez PeerJS Cloud, ExpressTURN, GitHub Pages, Google Mobile Ads oraz inne usługi zewnętrzne podlega zasadom tych usług.
 
 ## 10. Bezpieczeństwo
 
 W trybie LAN/hotspot komunikacja może korzystać z lokalnego cleartext WebSocket bez TLS. Z tego powodu nie należy używać lokalnej gry w niezaufanej sieci, jeśli użytkownik nie chce ujawniać danych pokoju lub rozgrywki osobom mającym dostęp do tej sieci.
 
-Połączenia WebRTC używane w trybie online są szyfrowane przez mechanizmy transportowe WebRTC. Sygnalizacja potrzebna do zestawienia połączenia odbywa się przez publiczną usługę PeerJS. Projekt używa bezpośredniego P2P i nie utrzymuje własnego serwera TURN.
+Połączenia WebRTC używane w trybie online są szyfrowane przez mechanizmy transportowe WebRTC. Szyfrowanie WebRTC działa zarówno przy połączeniu bezpośrednim, jak i wtedy, gdy zaszyfrowany ruch przekazuje ExpressTURN.
 
 Połączenia do klienta WWW i zdalnej konfiguracji używają HTTPS.
 
