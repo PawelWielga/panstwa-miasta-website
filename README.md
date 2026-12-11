@@ -57,7 +57,9 @@ Strona jest lekka i statyczna:
 │   ├── privacy-policy.md
 │   └── screenshots/
 ├── privacy-policy/
-│   └── index.html
+│   ├── de/index.html
+│   ├── index.html
+│   └── styles.css
 ├── tests/
 │   └── validate_site.py
 ├── .nojekyll
@@ -129,9 +131,9 @@ Publiczny adres pozostaje bez zmian:
 https://pawelwielga.github.io/panstwa-miasta-website/privacy-policy/
 ```
 
-Plik `privacy-policy/index.html` jest wersją używaną publicznie. Nie należy usuwać ani przenosić tej ścieżki bez równoczesnej aktualizacji Google Play Console.
+Pod tym adresem dostępna jest polska wersja wraz z odnośnikiem „Deutsch” do niemieckiej wersji pod `/privacy-policy/de/`.
 
-Polityka opisuje zarówno LAN/hotspot, jak i tryb online: publiczną sygnalizację PeerJS, bezpośredni WebRTC DataChannel, brak własnego TURN, hosting klienta WWW na GitHub Pages oraz zależny od wariantu release zakres reklam Google AdMob.
+Polityka opisuje rozgrywkę przez LAN lub hotspot, sygnalizację PeerJS, szyfrowane połączenia WebRTC z opcjonalnym pośrednictwem ExpressTURN, hosting klienta WWW w GitHub Pages oraz reklamy Google AdMob. Obie wersje uwzględniają uprawnienie `FOREGROUND_SERVICE_CONNECTED_DEVICE`.
 
 ## Powiązane repozytoria
 

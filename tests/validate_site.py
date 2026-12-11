@@ -12,6 +12,8 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
 PRIVACY = ROOT / "privacy-policy" / "index.html"
+PRIVACY_DE = ROOT / "privacy-policy" / "de" / "index.html"
+PRIVACY_URL = "https://pawelwielga.github.io/panstwa-miasta-website/privacy-policy/"
 
 SCREENSHOTS_123 = (
     "assets/screenshots/1.2.3/Screenshot_2026-09-14-22-48-37-806_app.dihor.panstwamiasta.jpg",
@@ -36,6 +38,8 @@ REQUIRED_FILES = (
     "robots.txt",
     "sitemap.xml",
     "privacy-policy/index.html",
+    "privacy-policy/de/index.html",
+    "privacy-policy/styles.css",
     "assets/logo-mark.svg",
     "assets/favicon.svg",
     "assets/og-image.svg",
@@ -136,7 +140,6 @@ def main() -> int:
         return 1
 
     html = INDEX.read_text(encoding="utf-8")
-    privacy_html = PRIVACY.read_text(encoding="utf-8") if PRIVACY.is_file() else ""
     script = (ROOT / "script.js").read_text(encoding="utf-8")
     tokens = (ROOT / "design-tokens.css").read_text(encoding="utf-8")
     design_system = json.loads((ROOT / "design-system.json").read_text(encoding="utf-8"))
@@ -224,15 +227,28 @@ def main() -> int:
     if OBSOLETE_WEB_CLIENT_HOST in html:
         fail("The obsolete browser client host must not be presented on the landing page.", errors)
 
-    for required_privacy_term in ("PeerJS", "WebRTC", "GitHub Pages"):
-        if required_privacy_term not in privacy_html:
-            fail(
-                f"The public privacy policy must describe online multiplayer dependency: {required_privacy_term}",
-                errors,
-            )
-
-    if "1 lipca 2026" in privacy_html:
-        fail("The public privacy policy still contains the pre-online update date.", errors)
+    policies = (
+        (PRIVACY, "pl", PRIVACY_URL, "de/", "styles.css"),
+        (PRIVACY_DE, "de", PRIVACY_URL + "de/", "../", "../styles.css"),
+    )
+    for path, lang, canonical, language_link, stylesheet in policies:
+        if not path.is_file():
+            continue
+        policy_html = path.read_text(encoding="utf-8")
+        policy = SiteParser()
+        policy.feed(policy_html)
+        if policy.html_lang != lang or policy.h1_count != 1:
+            fail(f"The {lang} privacy policy must declare its language and have one H1.", errors)
+        if policy.canonical != canonical or policy.has_meta_refresh:
+            fail(f"The {lang} privacy policy must be served directly at {canonical}.", errors)
+        for reference in (language_link, stylesheet):
+            if reference not in policy.links or not (path.parent / reference).exists():
+                fail(f"The {lang} privacy policy is missing a working link to {reference}.", errors)
+        for term in ("PeerJS", "WebRTC", "ExpressTURN", "GitHub Pages", "FOREGROUND_SERVICE_CONNECTED_DEVICE"):
+            if term not in policy_html:
+                fail(f"The {lang} privacy policy must mention {term}.", errors)
+        if "FOREGROUND_SERVICE_DATA_SYNC" in policy_html or "1 lipca 2026" in policy_html:
+            fail(f"The {lang} privacy policy still contains outdated release information.", errors)
 
     if errors:
         for error in errors:
