@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aviso de privacidad – Letra y Ronda</title>
+  <meta name="description" content="Aviso de privacidad de Letra y Ronda para partidas en red local y en línea.">
+  <link rel="canonical" href="https://pawelwielga.github.io/panstwa-miasta-website/privacy-policy/es/">
+  <link rel="alternate" hreflang="pl" href="https://pawelwielga.github.io/panstwa-miasta-website/privacy-policy/">
+  <link rel="alternate" hreflang="de" href="https://pawelwielga.github.io/panstwa-miasta-website/privacy-policy/de/">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main>
+    <article>
+      <nav aria-label="Idioma del aviso de privacidad">
+        <p><a href="../" lang="pl" hreflang="pl">Polski</a> · <a href="../de/" lang="de" hreflang="de">Deutsch</a></p>
+      </nav>
+      <h1>Aviso de privacidad de Letra y Ronda</h1>
+      <p class="meta">Última actualización: 10 de diciembre de 2026</p>
+      <p class="lead">Este aviso describe los datos que se tratan cuando usas la app Letra y Ronda, el multijugador local y el modo en línea disponible desde la versión 1.2.0.</p>
+      <ul>
+        <li>App: Letra y Ronda</li>
+        <li>Identificador de Android: <code>app.dihor.panstwamiasta</code></li>
+        <li>Responsable / editor: Paweł Wielga</li>
+        <li>Contacto de privacidad: mediante los datos de contacto del editor que aparecen en Google Play o el perfil público de GitHub <a href="https://github.com/PawelWielga">PawelWielga</a>.</li>
+      </ul>
+
+      <h2>1. Cómo funciona la app</h2>
+      <p>Letra y Ronda es un juego de palabras alojado en Android. Una partida puede jugarse localmente en la misma red Wi-Fi o mediante un hotspot. Desde la versión 1.2.0, el anfitrión también puede poner una sala disponible en línea, y otros jugadores pueden unirse con un cliente web compatible.</p>
+      <p>La app no requiere cuenta, inicio de sesión ni registro. No operamos un backend propio que guarde el estado de las partidas ni una base de datos de salas activas. El anfitrión en Android sigue siendo la fuente de verdad del estado de la partida, las rondas, las respuestas, las evaluaciones y la puntuación.</p>
+      <p>En el modo en línea se usa el servicio público PeerJS para la señalización necesaria para establecer una conexión WebRTC. Los datos de la partida se envían por un canal de datos WebRTC cifrado. La conexión puede ser directa o, si TURN está activado en la compilación de la app y la conexión necesita un relevo, pasar por el servicio ExpressTURN.</p>
+      <p>La app también puede usar internet para mostrar anuncios, administrar el consentimiento publicitario y descargar la configuración remota de anuncios cuando estos están activados en una compilación.</p>
+
+      <h2>2. Datos que pueden tratarse</h2>
+      <p>Los datos proporcionados por el usuario pueden incluir un nombre o apodo de jugador, las respuestas escritas durante una ronda, las decisiones y evaluaciones relacionadas con las respuestas, y los ajustes de la app y del juego. No pedimos nombre legal, correo electrónico ni número de teléfono.</p>
+      <p>En una partida local, los dispositivos pueden intercambiar el nombre y el identificador del jugador, el código y el identificador de la sala, la dirección IP y el puerto del anfitrión, el estado de la partida, las categorías, la letra, las respuestas, las evaluaciones, las estadísticas, los puntajes y la información técnica necesaria para mantener la conexión.</p>
+      <p>En el modo en línea pueden tratarse datos adicionales: el código de sala de seis caracteres y los identificadores técnicos de sesión de PeerJS derivados de él, los identificadores de conexión y los datos de señalización de PeerJS, la información ICE y de red que requiere WebRTC, incluidas las direcciones IP u otros datos necesarios para establecer la conexión, y los datos de reconexión de la sesión activa.</p>
+      <p>La app puede guardar en el dispositivo el nombre del jugador, los ajustes, los datos de la sesión activa o más reciente, los datos necesarios para reconectarse y un borrador local de respuestas.</p>
+      <p>El cliente web de producción es un sitio estático alojado en GitHub Pages. El proveedor de alojamiento puede tratar datos técnicos estándar de una solicitud por internet según sus propias políticas.</p>
+      <p>Cuando los anuncios están activados, Google Mobile Ads / AdMob y los socios de Google pueden tratar datos técnicos del dispositivo y del uso de la app, incluidos el identificador de publicidad, la dirección IP, la ubicación aproximada derivada de la IP, información del dispositivo y de la app, y las interacciones con los anuncios. El alcance depende de la configuración, la región y el consentimiento del usuario.</p>
+
+      <h2>3. Cámara y códigos QR</h2>
+      <p>La app puede solicitar acceso a la cámara al escanear un código QR. El código puede contener los datos necesarios para unirse a una sala local o en línea. La app no guarda fotos ni grabaciones y no envía imágenes de la cámara al editor. Escanear códigos QR es opcional.</p>
+
+      <h2>4. Notificaciones y funcionamiento en segundo plano</h2>
+      <p>Durante una partida multijugador activa, la app de Android puede iniciar un Foreground Service para mantener la sesión activa después de minimizar la app. En ese caso, Android muestra una notificación permanente sobre la partida activa. El servicio funciona solo durante una sesión activa y se detiene al salir de la sala o terminar la sesión.</p>
+
+      <h2>5. Anuncios y consentimiento</h2>
+      <p>La app puede mostrar anuncios de Google AdMob. Pueden ser personalizados o no personalizados según la región, la configuración y el consentimiento. La app puede usar Google User Messaging Platform para el formulario de consentimiento y las opciones de privacidad. Si no se cumplen las condiciones necesarias, la app puede no cargar anuncios o mostrarlos de forma limitada.</p>
+
+      <h2>6. Configuración remota de anuncios</h2>
+      <p>La app puede descargar por HTTPS una configuración pública de anuncios. El servidor que atiende esa dirección puede recibir datos técnicos estándar de la conexión, como la dirección IP, la hora de la solicitud y la información del cliente HTTP, según la configuración del alojamiento.</p>
+
+      <h2>7. Con quién pueden compartirse los datos</h2>
+      <p>Los datos de la partida se comparten con los participantes de la misma sala en la medida necesaria para jugar juntos. En el modo en línea, los datos técnicos de señalización y conexión se tratan con el servicio público PeerJS y la infraestructura de red necesaria para establecer WebRTC. Cuando una conexión usa ExpressTURN, el servicio retransmite el tráfico cifrado de la partida y puede tratar datos técnicos de la conexión, como las direcciones IP. El cliente web se entrega mediante GitHub Pages. Google y sus socios pueden tratar datos técnicos y publicitarios cuando los anuncios están activados. No vendemos los datos personales de los usuarios.</p>
+
+      <h2>8. Permisos de Android</h2>
+      <p>La app puede usar INTERNET para la comunicación local y en línea y los servicios de red, ACCESS_NETWORK_STATE para comprobar la conectividad, CHANGE_NETWORK_STATE como requisito del sistema para el servicio en primer plano que mantiene la conexión de red con otros dispositivos, CAMERA para el escaneo opcional de QR, POST_NOTIFICATIONS para la notificación de partida activa, y FOREGROUND_SERVICE junto con FOREGROUND_SERVICE_CONNECTED_DEVICE para mantener activa en segundo plano una sesión multijugador.</p>
+
+      <h2>9. Conservación y eliminación de datos</h2>
+      <p>Los datos guardados localmente se conservan mientras sean necesarios para que la app funcione o hasta que el usuario los elimine, por ejemplo, al borrar los datos de la app o desinstalarla. Los datos mínimos necesarios para reconectarse o retomar una sesión sin terminar pueden permanecer localmente después de que se reinicie el proceso. La conservación de los datos tratados por PeerJS Cloud, GitHub Pages, Google Mobile Ads y otros servicios externos se rige por las políticas de esos servicios.</p>
+
+      <h2>10. Seguridad</h2>
+      <p>En el modo LAN/hotspot, la comunicación puede usar un WebSocket local sin cifrar y sin TLS. No uses una partida local en una red que no sea de confianza si no quieres que los datos de la sala o de la partida sean visibles para quienes tienen acceso a esa red.</p>
+      <p>Las conexiones WebRTC que se usan en línea están cifradas por los mecanismos de transporte de WebRTC. La señalización usa el servicio público PeerJS. El proyecto usa P2P directo y no opera un servidor TURN propio. Las conexiones con el cliente web y la configuración remota usan HTTPS.</p>
+
+      <h2>11. Niñas, niños y familias</h2>
+      <p>La app es un juego de palabras que pueden usar jugadores de distintas edades. No pedimos datos de contacto ni requerimos una cuenta. La configuración de Google Play, el público objetivo y la publicidad deben corresponder a la variante de la app realmente publicada y a los requisitos aplicables de Google Play.</p>
+
+      <h2>12. Tus derechos</h2>
+      <p>Según el lugar donde viva, el usuario puede tener derechos de información sobre el tratamiento de datos, acceso, rectificación, eliminación, limitación del tratamiento u oposición. Para asuntos de privacidad, contacta al editor mediante los datos de contacto que aparecen en Google Play o el perfil público de GitHub <a href="https://github.com/PawelWielga">PawelWielga</a>. Los datos guardados localmente se pueden eliminar al borrar los datos de la app o desinstalarla.</p>
+
+      <h2>13. Cambios a este aviso</h2>
+      <p>Este aviso puede actualizarse cuando cambien la app, el multijugador, el alcance de los datos tratados, los proveedores de servicios, la configuración publicitaria o los requisitos legales.</p>
+    </article>
+  </main>
+</body>
+</html>

@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
 PRIVACY = ROOT / "privacy-policy" / "index.html"
 PRIVACY_DE = ROOT / "privacy-policy" / "de" / "index.html"
+PRIVACY_ES = ROOT / "privacy-policy" / "es" / "index.html"
 PRIVACY_URL = "https://pawelwielga.github.io/panstwa-miasta-website/privacy-policy/"
 
 SCREENSHOTS_123 = (
@@ -39,6 +40,7 @@ REQUIRED_FILES = (
     "sitemap.xml",
     "privacy-policy/index.html",
     "privacy-policy/de/index.html",
+    "privacy-policy/es/index.html",
     "privacy-policy/styles.css",
     "assets/logo-mark.svg",
     "assets/favicon.svg",
@@ -230,6 +232,7 @@ def main() -> int:
     policies = (
         (PRIVACY, "pl", PRIVACY_URL, "de/", "styles.css"),
         (PRIVACY_DE, "de", PRIVACY_URL + "de/", "../", "../styles.css"),
+        (PRIVACY_ES, "es-MX", PRIVACY_URL + "es/", "../", "../styles.css"),
     )
     for path, lang, canonical, language_link, stylesheet in policies:
         if not path.is_file():
