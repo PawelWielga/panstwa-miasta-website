@@ -62,7 +62,7 @@ CONTACT_EMAIL_LINK = "mailto:panstwamiasta.kontakt@gmail.com"
 CONTACT_LINKS = (
     "https://www.youtube.com/@PanstwaMiastaGra",
     "https://www.facebook.com/profile.php?id=61597629849122",
-    "https://www.tiktok.com/@pastwa.miasta0",
+    "https://www.tiktok.com/@panstwamiasta.app",
     "https://www.instagram.com/panstwa.miasta.gra/",
     CONTACT_EMAIL_LINK,
 )
