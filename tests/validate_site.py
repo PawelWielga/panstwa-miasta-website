@@ -63,7 +63,7 @@ CONTACT_LINKS = (
     "https://www.youtube.com/@DIHOR-PanstwaMiasta",
     "https://www.facebook.com/profile.php?id=61597629849122",
     "https://www.tiktok.com/@pastwa.miasta0",
-    "https://www.instagram.com/panstwa.miasta.dihor/",
+    "https://www.instagram.com/panstwa.miasta.gra/",
     CONTACT_EMAIL_LINK,
 )
 OBSOLETE_WEB_CLIENT_HOST = "play.panstwamiasta.dihor.pl"
