@@ -13,6 +13,7 @@ https://pawelwielga.github.io/panstwa-miasta-website/
 - ekran powitalny w stylu menu gry i przykładową rundę z losowaniem litery,
 - przebieg gry w czterech krokach na prawdziwych zrzutach ekranu,
 - zasady punktacji, grę w jednym miejscu i na odległość, kategorie i ustawienia,
+- linki do social mediów i adres kontaktowy w stopce,
 - częste pytania, metadane SEO i obrazek do udostępniania,
 - publiczną politykę prywatności pod niezmiennym adresem `/privacy-policy/`.
 

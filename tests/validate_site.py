@@ -58,6 +58,13 @@ REQUIRED_META_PROPERTIES = {
 }
 GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=app.dihor.panstwamiasta"
 PRODUCTION_WEB_CLIENT_URL = "https://pawelwielga.github.io/panstwa-miasta-play/"
+CONTACT_LINKS = (
+    "https://www.youtube.com/@DIHOR-PanstwaMiasta",
+    "https://www.facebook.com/profile.php?id=61597629849122",
+    "https://www.tiktok.com/@pastwa.miasta0",
+    "https://www.instagram.com/panstwa.miasta.dihor/",
+    "mailto:panstwamiasta.kontakt@gmail.com",
+)
 OBSOLETE_WEB_CLIENT_HOST = "play.panstwamiasta.dihor.pl"
 # The page is written for players, so protocol names belong in the privacy policy only.
 TECHNICAL_TERMS = ("PeerJS", "WebRTC", "TURN", "LAN", "P2P", "klient WWW")
@@ -213,6 +220,10 @@ def main() -> int:
     for term in TECHNICAL_TERMS:
         if term in html:
             fail(f"The landing page uses a technical term: {term}", errors)
+
+    for contact_link in CONTACT_LINKS:
+        if contact_link not in parser.links:
+            fail(f"The landing page is missing a contact link: {contact_link}", errors)
 
     if GOOGLE_PLAY_URL not in html:
         fail("The landing page must expose the public Google Play URL.", errors)
