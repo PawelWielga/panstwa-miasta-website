@@ -58,12 +58,13 @@ REQUIRED_META_PROPERTIES = {
 }
 GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=app.dihor.panstwamiasta"
 PRODUCTION_WEB_CLIENT_URL = "https://pawelwielga.github.io/panstwa-miasta-play/"
+CONTACT_EMAIL_LINK = "mailto:panstwamiasta.kontakt@gmail.com"
 CONTACT_LINKS = (
     "https://www.youtube.com/@DIHOR-PanstwaMiasta",
     "https://www.facebook.com/profile.php?id=61597629849122",
     "https://www.tiktok.com/@pastwa.miasta0",
     "https://www.instagram.com/panstwa.miasta.dihor/",
-    "mailto:panstwamiasta.kontakt@gmail.com",
+    CONTACT_EMAIL_LINK,
 )
 OBSOLETE_WEB_CLIENT_HOST = "play.panstwamiasta.dihor.pl"
 # The page is written for players, so protocol names belong in the privacy policy only.
@@ -262,6 +263,8 @@ def main() -> int:
         for reference in (language_link, stylesheet):
             if reference not in policy.links or not (path.parent / reference).exists():
                 fail(f"The {lang} privacy policy is missing a working link to {reference}.", errors)
+        if CONTACT_EMAIL_LINK not in policy.links:
+            fail(f"The {lang} privacy policy must give the contact e-mail address.", errors)
         for term in ("PeerJS", "WebRTC", "ExpressTURN", "GitHub Pages", "FOREGROUND_SERVICE_CONNECTED_DEVICE"):
             if term not in policy_html:
                 fail(f"The {lang} privacy policy must mention {term}.", errors)

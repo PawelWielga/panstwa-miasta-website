@@ -7,7 +7,7 @@ Ta polityka opisuje dane przetwarzane podczas korzystania z aplikacji **Państwa
 - Aplikacja: **Państwa Miasta**
 - Identyfikator aplikacji Android: `app.dihor.panstwamiasta`
 - Administrator / wydawca: **Paweł Wielga**
-- Kontakt w sprawach prywatności: przez dane kontaktowe wydawcy podane w Google Play albo przez publiczny profil GitHub [PawelWielga](https://github.com/PawelWielga).
+- Kontakt w sprawach prywatności: pod adresem [panstwamiasta.kontakt@gmail.com](mailto:panstwamiasta.kontakt@gmail.com), przez dane kontaktowe wydawcy podane w Google Play albo przez publiczny profil GitHub [PawelWielga](https://github.com/PawelWielga).
 
 ## 1. Jak działa aplikacja
 
@@ -147,7 +147,7 @@ Rodzic lub opiekun może skontaktować się z wydawcą przez dane kontaktowe pod
 
 W zależności od miejsca zamieszkania użytkownik może mieć prawo do uzyskania informacji o przetwarzaniu danych, dostępu do danych, sprostowania danych, usunięcia danych, ograniczenia przetwarzania albo sprzeciwu wobec przetwarzania.
 
-W sprawach dotyczących prywatności można skontaktować się z wydawcą przez dane kontaktowe podane w Google Play albo przez publiczny profil GitHub [PawelWielga](https://github.com/PawelWielga).
+W sprawach dotyczących prywatności można skontaktować się z wydawcą pod adresem [panstwamiasta.kontakt@gmail.com](mailto:panstwamiasta.kontakt@gmail.com), przez dane kontaktowe podane w Google Play albo przez publiczny profil GitHub [PawelWielga](https://github.com/PawelWielga).
 
 Dane zapisane lokalnie w aplikacji można usunąć przez wyczyszczenie danych aplikacji w ustawieniach Androida albo przez odinstalowanie aplikacji.
 
