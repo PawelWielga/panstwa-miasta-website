@@ -17,7 +17,7 @@
         <p><a href="../" lang="pl" hreflang="pl">Polski</a> · <a href="../es/" lang="es-MX" hreflang="es-MX">Español (México)</a></p>
       </nav>
       <h1>Datenschutzerklärung für Stadt, Land, Fluss</h1>
-      <p class="meta">Zuletzt aktualisiert: 11. Dezember 2026</p>
+      <p class="meta">Zuletzt aktualisiert: 1. Januar 2027</p>
       <p class="lead">Diese Datenschutzerklärung beschreibt die Verarbeitung von Daten bei der Nutzung von <strong>Stadt, Land, Fluss</strong> im lokalen Mehrspieler-Modus und im seit Version 1.2.0 verfügbaren Online-Modus.</p>
 
       <ul>
@@ -67,7 +67,7 @@
       <p>Die App kann den Spielernamen, Einstellungen, Daten zur aktiven oder letzten Sitzung, Informationen zur Wiederverbindung und einen lokalen Entwurf der Antworten speichern. Diese Daten unterstützen den Betrieb der App und die Fortsetzung einer unterbrochenen Partie.</p>
 
       <h3>Webclient und Hosting über GitHub Pages</h3>
-      <p>GitHub Pages stellt den produktiven Webclient als statische Website bereit. Beim Aufruf kann der Hostinganbieter nach seinen Richtlinien technische Anfragedaten verarbeiten, etwa die IP-Adresse, Browserinformationen, den Zeitpunkt der Anfrage sowie Informationen für den Betrieb und die Sicherheit des Dienstes. Weitere Informationen finden Sie in den <a href="https://docs.github.com/en/site-policy/privacy-policies">Datenschutzrichtlinien von GitHub</a>.</p>
+      <p>GitHub Pages stellt den öffentlichen Webclient als statische Website bereit. Beim Aufruf kann der Hostinganbieter nach seinen Richtlinien technische Anfragedaten verarbeiten, etwa die IP-Adresse, Browserinformationen, den Zeitpunkt der Anfrage sowie Informationen für den Betrieb und die Sicherheit des Dienstes. Weitere Informationen finden Sie in den <a href="https://docs.github.com/en/site-policy/privacy-policies">Datenschutzrichtlinien von GitHub</a>.</p>
 
       <h3>Technische Gerätedaten und Werbung</h3>
       <p>Bei aktivierter Werbung nutzt die App das Google Mobile Ads SDK mit Google AdMob. Google und seine Werbepartner können technische Geräte- und Nutzungsdaten verarbeiten, etwa die Werbe-ID, IP-Adresse, den daraus abgeleiteten ungefähren Standort, Geräte- und App-Informationen sowie Interaktionen mit Anzeigen.</p>
@@ -94,7 +94,7 @@
 
       <h2>7. Wer Daten erhalten kann</h2>
       <p>Die Teilnehmenden desselben Raums erhalten die für die gemeinsame Partie erforderlichen Spieldaten. Andere können beispielsweise den Spielernamen, Antworten, Bewertungen und Ergebnisse sehen.</p>
-      <p>Im Online-Modus werden technische Signalisierungs- und Verbindungsdaten über PeerJS und die für WebRTC erforderliche Netzwerkinfrastruktur verarbeitet. Beim Versuch, eine Verbindung über TURN aufzubauen, kann ExpressTURN technische Verbindungsdaten wie IP-Adressen und Ports verarbeiten. Wird der Vermittlungsserver für die Verbindung verwendet, leitet ExpressTURN den verschlüsselten Spieldatenverkehr zwischen den Teilnehmenden weiter. GitHub Pages stellt den Webclient bereit.</p>
+      <p>Im Online-Modus werden technische Signalisierungs- und Verbindungsdaten über PeerJS und die für WebRTC erforderliche Netzwerkinfrastruktur verarbeitet. Beim Versuch, eine Verbindung über TURN aufzubauen, kann ExpressTURN technische Verbindungsdaten wie IP-Adressen und Ports verarbeiten. Wird der Vermittlungsserver für die Verbindung verwendet, leitet ExpressTURN den verschlüsselten Spieldatenverkehr zwischen den Teilnehmenden weiter. GitHub Pages stellt den öffentlichen Webclient bereit.</p>
       <p>Bei aktivierter Werbung können Google und seine Werbepartner technische und werbebezogene Daten verarbeiten. Wir verkaufen keine personenbezogenen Daten von Nutzern.</p>
 
       <h2>8. Android-Berechtigungen</h2>
@@ -115,7 +115,8 @@
 
       <h2>10. Sicherheit</h2>
       <p>Im lokalen WLAN oder Hotspot kann die App einen unverschlüsselten lokalen WebSocket ohne TLS verwenden. In einem nicht vertrauenswürdigen Netzwerk können Personen mit Zugang zu diesem Netz unter Umständen Raum- oder Spieldaten einsehen.</p>
-      <p>WebRTC verschlüsselt den Spieldatenverkehr im Online-Modus. Die Verschlüsselung gilt sowohl bei einer direkten Verbindung als auch bei einer Weiterleitung des verschlüsselten Datenverkehrs über ExpressTURN. Verbindungen zum Webclient und zur externen Konfiguration verwenden HTTPS.</p>
+      <p>Ab Version 1.3.0 können Spieler im selben WLAN oder Hotspot auch über den Browser teilnehmen. Das Android-Gerät des Gastgebers stellt die Spielseite direkt über eine unverschlüsselte HTTP-Verbindung bereit. Dafür ist kein Internetzugang erforderlich.</p>
+      <p>WebRTC verschlüsselt den Spieldatenverkehr im Online-Modus. Die Verschlüsselung gilt sowohl bei einer direkten Verbindung als auch bei einer Weiterleitung des verschlüsselten Datenverkehrs über ExpressTURN. Verbindungen zum öffentlichen Webclient und zur externen Konfiguration verwenden HTTPS.</p>
 
       <h2>11. Kinder und Familien</h2>
       <p>Die App ist ein Wortspiel für Spielende unterschiedlichen Alters. Wir verlangen weder Kontaktdaten noch ein Konto.</p>

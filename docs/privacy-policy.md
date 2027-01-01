@@ -1,6 +1,6 @@
 # Polityka prywatności aplikacji Państwa Miasta
 
-Data ostatniej aktualizacji: 11 grudnia 2026 r.
+Data ostatniej aktualizacji: 1 stycznia 2027 r.
 
 Ta polityka opisuje dane przetwarzane podczas korzystania z aplikacji **Państwa Miasta**, lokalnego multiplayera oraz trybu online dostępnego od wersji 1.2.0.
 
@@ -57,7 +57,7 @@ Aplikacja może zapisywać lokalnie nazwę gracza, ustawienia, dane aktywnej lub
 
 ### Dane klienta WWW i hostingu GitHub Pages
 
-Produkcyjny klient WWW jest statyczną stroną hostowaną przez GitHub Pages. Podczas otwierania strony dostawca hostingu może przetwarzać standardowe dane techniczne żądania internetowego zgodnie ze swoimi zasadami, na przykład adres IP, informacje o przeglądarce, czas żądania i informacje potrzebne do zapewnienia bezpieczeństwa oraz działania usługi. Aktualne zasady GitHub są dostępne w [centrum polityk prywatności GitHub](https://docs.github.com/en/site-policy/privacy-policies).
+Publiczny klient WWW jest statyczną stroną hostowaną przez GitHub Pages. Podczas otwierania strony dostawca hostingu może przetwarzać standardowe dane techniczne żądania internetowego zgodnie ze swoimi zasadami, na przykład adres IP, informacje o przeglądarce, czas żądania i informacje potrzebne do zapewnienia bezpieczeństwa oraz działania usługi. Aktualne zasady GitHub są dostępne w [centrum polityk prywatności GitHub](https://docs.github.com/en/site-policy/privacy-policies).
 
 ### Dane techniczne urządzenia i reklam
 
@@ -100,7 +100,7 @@ Podczas pobierania konfiguracji serwer obsługujący ten adres może otrzymać s
 
 Dane rozgrywki są udostępniane uczestnikom tego samego pokoju w zakresie potrzebnym do wspólnej gry. Inni gracze mogą widzieć między innymi nazwę gracza, odpowiedzi, oceny i wyniki.
 
-W trybie online techniczne dane sygnalizacyjne i połączeniowe są przetwarzane z udziałem publicznej usługi PeerJS oraz infrastruktury sieciowej potrzebnej do zestawienia WebRTC. Przy próbie zestawienia połączenia z użyciem TURN dostawca ExpressTURN może przetwarzać dane techniczne, takie jak adresy IP i porty. Jeżeli połączenie korzysta z jego serwera, ExpressTURN przekazuje zaszyfrowany ruch gry między uczestnikami. Klient WWW jest dostarczany przez GitHub Pages.
+W trybie online techniczne dane sygnalizacyjne i połączeniowe są przetwarzane z udziałem publicznej usługi PeerJS oraz infrastruktury sieciowej potrzebnej do zestawienia WebRTC. Przy próbie zestawienia połączenia z użyciem TURN dostawca ExpressTURN może przetwarzać dane techniczne, takie jak adresy IP i porty. Jeżeli połączenie korzysta z jego serwera, ExpressTURN przekazuje zaszyfrowany ruch gry między uczestnikami. Publiczny klient WWW jest dostarczany przez GitHub Pages.
 
 Dane techniczne i reklamowe mogą być przetwarzane przez Google i jego partnerów reklamowych, jeżeli reklamy są włączone.
 
@@ -129,9 +129,11 @@ Retencja danych przetwarzanych przez PeerJS Cloud, ExpressTURN, GitHub Pages, Go
 
 W trybie LAN/hotspot komunikacja może korzystać z lokalnego cleartext WebSocket bez TLS. Z tego powodu nie należy używać lokalnej gry w niezaufanej sieci, jeśli użytkownik nie chce ujawniać danych pokoju lub rozgrywki osobom mającym dostęp do tej sieci.
 
+Od wersji 1.3.0 gracz w tej samej sieci Wi-Fi lub w tym samym hotspocie może dołączyć przez przeglądarkę. Telefon hosta udostępnia wtedy stronę gry bezpośrednio przez nieszyfrowane połączenie HTTP, bez pośrednictwa internetu.
+
 Połączenia WebRTC używane w trybie online są szyfrowane przez mechanizmy transportowe WebRTC. Szyfrowanie WebRTC działa zarówno przy połączeniu bezpośrednim, jak i wtedy, gdy zaszyfrowany ruch przekazuje ExpressTURN.
 
-Połączenia do klienta WWW i zdalnej konfiguracji używają HTTPS.
+Połączenia do publicznego klienta WWW i zdalnej konfiguracji używają HTTPS.
 
 ## 11. Dzieci i rodziny
 
