@@ -10,13 +10,10 @@ https://pawelwielga.github.io/panstwa-miasta-website/
 
 ## Co zawiera strona
 
-- opis gry i potwierdzonych funkcji aplikacji na Androida,
-- pełną wersję aplikacji dostępną w Google Play,
-- lokalną rozgrywkę przez Wi-Fi lub hotspot,
-- tryb online z hostem Android i klientem WWW,
-- proces tworzenia pokoju, rundy, oceniania i wyników,
-- aktualne zrzuty ekranu z interfejsu aplikacji Android,
-- FAQ, metadane SEO, Open Graph, favicon, `robots.txt` i `sitemap.xml`,
+- ekran powitalny w stylu menu gry i przykładową rundę z losowaniem litery,
+- przebieg gry w czterech krokach na prawdziwych zrzutach ekranu,
+- zasady punktacji, grę w jednym miejscu i na odległość, kategorie i ustawienia,
+- częste pytania, metadane SEO i obrazek do udostępniania,
 - publiczną politykę prywatności pod niezmiennym adresem `/privacy-policy/`.
 
 Pełna wersja aplikacji na Androida jest dostępna w Google Play:
@@ -31,7 +28,14 @@ Produkcyjny klient WWW jest wdrożony pod adresem:
 https://pawelwielga.github.io/panstwa-miasta-play/
 ```
 
-Landing przedstawia wersję sklepową jako pełne wydanie dostępne publicznie i nie używa już komunikacji z etapu otwartej bety.
+## Wygląd
+
+Strona wygląda jak aplikacja na Androida: żółte kafelki z literami, przyciski z wyraźną dolną krawędzią, białe karty i tło z ekranu startowego.
+
+- Wspólne kolory pochodzą z `design-tokens.css`. Kolory, które aplikacja definiuje sama, są na początku `styles.css`.
+- Logo, ikona i tło w `assets/brand/` to zmniejszone kopie z repozytorium gry (`assets/localized/` i `assets/ui/home/`).
+- Zrzuty w `assets/screenshots/1.3.0/` pochodzą z prawdziwej rozgrywki na emulatorze. Są przycięte o pasek stanu i zapisane w szerokości 640 px.
+- Teksty są dla graczy, bez nazw technologii. Szczegóły techniczne opisuje polityka prywatności.
 
 ## Technologia
 
@@ -39,8 +43,8 @@ Strona jest lekka i statyczna:
 
 - semantyczny HTML5,
 - CSS bez frameworka,
-- niewielki, natywny JavaScript dla menu mobilnego i nagłówka,
-- brak zależności produkcyjnych i zewnętrznych fontów,
+- niewielki, natywny JavaScript dla przykładowej rundy i roku w stopce,
+- brak zależności produkcyjnych; font Roboto jest w `assets/fonts/`,
 - publikacja bezpośrednio z katalogu głównego przez GitHub Pages.
 
 ## Struktura
@@ -49,20 +53,23 @@ Strona jest lekka i statyczna:
 .
 ├── .github/workflows/validate-site.yml
 ├── assets/
+│   ├── brand/
+│   ├── fonts/
 │   ├── screenshots/
-│   ├── favicon.svg
-│   ├── logo-mark.svg
-│   └── og-image.svg
+│   └── og-image.png
 ├── docs/
 │   ├── privacy-policy.md
 │   └── screenshots/
 ├── privacy-policy/
 │   ├── de/index.html
+│   ├── es/index.html
 │   ├── index.html
 │   └── styles.css
 ├── tests/
 │   └── validate_site.py
 ├── .nojekyll
+├── design-system.json
+├── design-tokens.css
 ├── index.html
 ├── robots.txt
 ├── script.js
@@ -100,6 +107,7 @@ Walidator bez zewnętrznych zależności sprawdza między innymi:
 - stały adres polityki prywatności,
 - standardowy adres projektu GitHub Pages,
 - obecność dokładnego adresu aplikacji w Google Play,
+- zrzuty ekranu, teksty alternatywne i brak nazw technologii na stronie głównej,
 - brak nieaktualnych komunikatów o becie lub „Wkrótce w Google Play”,
 - obecność właściwego produkcyjnego adresu klienta WWW,
 - brak starego, niewdrożonego adresu klienta,

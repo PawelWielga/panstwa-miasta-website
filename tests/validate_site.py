@@ -16,18 +16,12 @@ PRIVACY_DE = ROOT / "privacy-policy" / "de" / "index.html"
 PRIVACY_ES = ROOT / "privacy-policy" / "es" / "index.html"
 PRIVACY_URL = "https://pawelwielga.github.io/panstwa-miasta-website/privacy-policy/"
 
-SCREENSHOTS_123 = (
-    "assets/screenshots/1.2.3/Screenshot_2026-09-14-22-48-37-806_app.dihor.panstwamiasta.jpg",
-    "assets/screenshots/1.2.3/Screenshot_2026-09-14-22-49-20-690_app.dihor.panstwamiasta.jpg",
-    "assets/screenshots/1.2.3/Screenshot_2026-09-14-22-49-27-254_app.dihor.panstwamiasta.jpg",
-    "assets/screenshots/1.2.3/Screenshot_2026-09-14-22-50-54-017_app.dihor.panstwamiasta.jpg",
-    "assets/screenshots/1.2.3/Screenshot_2026-09-14-22-50-58-017_app.dihor.panstwamiasta.jpg",
-    "assets/screenshots/1.2.3/Screenshot_2026-09-14-22-51-16-195_app.dihor.panstwamiasta.jpg",
-    "assets/screenshots/1.2.3/Screenshot_2026-09-14-22-54-09-363_app.dihor.panstwamiasta.jpg",
-    "assets/screenshots/1.2.3/Screenshot_2026-09-14-22-56-08-355_app.dihor.panstwamiasta.jpg",
-    "assets/screenshots/1.2.3/Screenshot_2026-09-14-22-56-16-187_app.dihor.panstwamiasta.jpg",
-    "assets/screenshots/1.2.3/Screenshot_2026-09-14-22-56-25-536_app.dihor.panstwamiasta.jpg",
-    "assets/screenshots/1.2.3/Screenshot_2026-09-14-22-58-09-696_app.dihor.panstwamiasta.jpg",
+SCREENSHOTS = (
+    "assets/screenshots/1.3.0/poczekalnia.webp",
+    "assets/screenshots/1.3.0/odpowiedzi.webp",
+    "assets/screenshots/1.3.0/ocenianie.webp",
+    "assets/screenshots/1.3.0/podium.webp",
+    "assets/screenshots/1.3.0/kategorie.webp",
 )
 
 REQUIRED_FILES = (
@@ -42,10 +36,17 @@ REQUIRED_FILES = (
     "privacy-policy/de/index.html",
     "privacy-policy/es/index.html",
     "privacy-policy/styles.css",
-    "assets/logo-mark.svg",
-    "assets/favicon.svg",
-    "assets/og-image.svg",
-    *SCREENSHOTS_123,
+    "assets/brand/wordmark.webp",
+    "assets/brand/icon-48.png",
+    "assets/brand/icon-192.png",
+    "assets/brand/apple-touch-icon.png",
+    "assets/brand/background-left.webp",
+    "assets/brand/background-right.webp",
+    "assets/fonts/roboto-regular.woff2",
+    "assets/fonts/roboto-bold.woff2",
+    "assets/fonts/roboto-black.woff2",
+    "assets/og-image.png",
+    *SCREENSHOTS,
 )
 
 REQUIRED_META_NAMES = {"description", "viewport", "twitter:card"}
@@ -58,6 +59,8 @@ REQUIRED_META_PROPERTIES = {
 GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=app.dihor.panstwamiasta"
 PRODUCTION_WEB_CLIENT_URL = "https://pawelwielga.github.io/panstwa-miasta-play/"
 OBSOLETE_WEB_CLIENT_HOST = "play.panstwamiasta.dihor.pl"
+# The page is written for players, so protocol names belong in the privacy policy only.
+TECHNICAL_TERMS = ("PeerJS", "WebRTC", "TURN", "LAN", "P2P", "klient WWW")
 
 
 class SiteParser(HTMLParser):
@@ -72,6 +75,7 @@ class SiteParser(HTMLParser):
         self.has_meta_refresh = False
         self.html_lang: str | None = None
         self.h1_count = 0
+        self.images_without_alt: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
@@ -91,6 +95,9 @@ class SiteParser(HTMLParser):
             ref = values.get("src") or values.get("href")
             if ref:
                 self.links.append(ref)
+
+        if tag == "img" and "alt" not in values:
+            self.images_without_alt.append(values.get("src") or "")
 
         if tag == "meta":
             name = values.get("name")
@@ -142,7 +149,6 @@ def main() -> int:
         return 1
 
     html = INDEX.read_text(encoding="utf-8")
-    script = (ROOT / "script.js").read_text(encoding="utf-8")
     tokens = (ROOT / "design-tokens.css").read_text(encoding="utf-8")
     design_system = json.loads((ROOT / "design-system.json").read_text(encoding="utf-8"))
     parser = SiteParser()
@@ -177,12 +183,12 @@ def main() -> int:
         if target is not None and not target.exists():
             fail(f"Broken local reference: {reference} -> {target.relative_to(ROOT)}", errors)
 
-    if "design-tokens.css" not in script:
-        fail("script.js must load the pinned design token stylesheet.", errors)
+    if "design-tokens.css" not in parser.links:
+        fail("index.html must load the pinned design token stylesheet.", errors)
     if design_system.get("localCopy") != "design-tokens.css":
         fail("design-system.json must identify design-tokens.css as the local copy.", errors)
-    if f"@{design_system.get('version')}" not in script:
-        fail("The script design-system marker must match design-system.json.", errors)
+    if f"@{design_system.get('version')}" not in html:
+        fail("The design-system marker in index.html must match design-system.json.", errors)
 
     design_commit = design_system.get("commit")
     if not isinstance(design_commit, str) or len(design_commit) != 40:
@@ -199,21 +205,19 @@ def main() -> int:
         if variable not in tokens:
             fail(f"Missing shared token in design-tokens.css: {variable}", errors)
 
-    if "Schematyczne makiety" in html:
-        fail("The landing page still labels game views as schematic mockups.", errors)
-    if "Aktualne zrzuty ekranu" not in html:
-        fail("The landing page must identify the current Android screenshots.", errors)
-    for screenshot_class in range(len(SCREENSHOTS_123)):
-        if f"game-screenshot--{screenshot_class}" not in html:
-            fail(f"Missing current game screenshot slot: {screenshot_class}", errors)
-    for screenshot_path in SCREENSHOTS_123:
-        if screenshot_path not in html:
+    for screenshot_path in SCREENSHOTS:
+        if screenshot_path not in parser.links:
             fail(f"The landing page does not use current screenshot: {screenshot_path}", errors)
+    if parser.images_without_alt:
+        fail(f"Images without an alt attribute: {parser.images_without_alt}", errors)
+    for term in TECHNICAL_TERMS:
+        if term in html:
+            fail(f"The landing page uses a technical term: {term}", errors)
 
     if GOOGLE_PLAY_URL not in html:
         fail("The landing page must expose the public Google Play URL.", errors)
-    if "Pełna wersja dostępna w Google Play" not in html:
-        fail("The landing page must clearly state that the full release is available in Google Play.", errors)
+    if "Pobierz z Google Play" not in html:
+        fail("The landing page must clearly offer the Google Play download.", errors)
     if "beta" in html.lower():
         fail("The landing page still contains obsolete beta-release wording.", errors)
     for obsolete_store_text in (
