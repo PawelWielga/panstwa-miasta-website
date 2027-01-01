@@ -60,7 +60,7 @@ GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=app.dihor.panst
 PRODUCTION_WEB_CLIENT_URL = "https://pawelwielga.github.io/panstwa-miasta-play/"
 CONTACT_EMAIL_LINK = "mailto:panstwamiasta.kontakt@gmail.com"
 CONTACT_LINKS = (
-    "https://www.youtube.com/@DIHOR-PanstwaMiasta",
+    "https://www.youtube.com/@PanstwaMiastaGra",
     "https://www.facebook.com/profile.php?id=61597629849122",
     "https://www.tiktok.com/@pastwa.miasta0",
     "https://www.instagram.com/panstwa.miasta.gra/",
